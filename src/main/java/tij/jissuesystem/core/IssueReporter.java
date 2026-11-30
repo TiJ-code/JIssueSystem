@@ -8,6 +8,7 @@ import tij.jissuesystem.utils.DeviceUtils;
 
 import java.net.http.HttpResponse;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
@@ -60,11 +61,24 @@ public class IssueReporter {
      * @throws IllegalStateException if the reporter is not initialised
      */
     public CompletableFuture<HttpResponse<String>> report(Issue issue) {
+        return report(issue, List.of());
+    }
+
+    /**
+     * Reports an issue after enriching it with diagnostics, and custom information,
+     * and validating against the contract.
+     *
+     * @param issue the issue to report
+     * @param customInfo the custom information to include in the enriched issue
+     * @return a {@link CompletableFuture} with the HTTP response
+     * @throws IllegalStateException if the reporter is not initialised
+     */
+    public CompletableFuture<HttpResponse<String>> report(Issue issue, List<String> customInfo) {
         if (!initialised) {
             throw new IllegalStateException("Reporter not initialised");
         }
 
-        Issue enriched = enrich(issue);
+        Issue enriched = enrich(issue, customInfo);
         contract.validate(enriched.labels());
 
         return provider.report(enriched);
@@ -94,11 +108,21 @@ public class IssueReporter {
      * @return the enriched issue
      */
     private Issue enrich(Issue issue) {
+        return enrich(issue, List.of());
+    }
+
+    /**
+     * Enriches an issue with required labels and device diagnostics, as well as custom information.
+     * @param issue the issue to enrich
+     * @param customInfo the custom information to include in the enriched issue
+     * @return the enriched issue
+     */
+    private Issue enrich(Issue issue, List<String> customInfo) {
         Set<Label> labels = new HashSet<>(issue.labels());
         contract.getRequiredLabels().forEach(r -> labels.add(new Label(r)));
 
         final String enrichedBody = "%s\n%s"
-                .formatted(issue.body(), DeviceUtils.getDiagnostics());
+                .formatted(issue.body(), DeviceUtils.getDiagnostics(customInfo));
 
         return new Issue.Builder()
                 .title(issue.title())
