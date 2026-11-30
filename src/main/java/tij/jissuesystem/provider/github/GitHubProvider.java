@@ -1,14 +1,15 @@
 package tij.jissuesystem.provider.github;
 
 import tij.jissuesystem.api.AbstractTokenProvider;
+import tij.jissuesystem.api.IIssueProvider;
 import tij.jissuesystem.api.Issue;
 import tij.jissuesystem.api.Label;
-import tij.jissuesystem.api.IIssueProvider;
 
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
@@ -31,7 +32,7 @@ import java.util.concurrent.CompletableFuture;
  * @since 0.2.0
  */
 public class GitHubProvider extends AbstractTokenProvider implements IIssueProvider {
-    private static final HttpClient client = HttpClient.newHttpClient();
+    private final HttpClient client;
 
     /**
      * Constructs a GitHubProvider for the given repository and access token.
@@ -41,7 +42,12 @@ public class GitHubProvider extends AbstractTokenProvider implements IIssueProvi
      * @param pat personal access token
      */
     public GitHubProvider(String owner, String repo, String pat) {
+        this(owner, repo, pat, HttpClient.newHttpClient());
+    }
+
+    GitHubProvider(String owner, String repo, String pat, HttpClient client) {
         super(owner, repo, pat);
+        this.client = Objects.requireNonNull(client);
         labelParser(GitHubLabelParser::parse);
         payloadBuilder(GitHubPayloadBuilder::build);
     }

@@ -5,8 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b5b1fc9a-cbdf-4ae7-91f6-279f177b5f4e" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.github/workflows/release.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/release.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/tij/jissuesystem/JIssueSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/tij/jissuesystem/JIssueSystem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/tij/jissuesystem/provider/generic/GenericProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/tij/jissuesystem/provider/generic/GenericProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/tij/jissuesystem/provider/github/GitHubProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/tij/jissuesystem/provider/github/GitHubProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/GenericProviderTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/GenericProviderTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/GitHubProviderTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/GitHubProviderTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/Test_v0_1_0.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/Test_v0_1_0.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/JIssueSystemTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/JIssueSystemTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/TestUtils.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,6 +37,81 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "TiJ-code"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/TiJ-code/JIssueSystem",
+    "accountId": "89607531-9b70-432f-ac80-29ea49712167"
+  }
+}]]></component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="2.502440563511485" />
+      <entry key="MS500" value="6.681057034533536" />
+      <entry key="S2" value="16.762785048777474" />
+      <entry key="S5" value="27.05316597226159" />
+      <entry key="S10" value="33.26764041528045" />
+      <entry key="S30" value="41.06297294188316" />
+      <entry key="S60" value="56.44076603422386" />
+      <entry key="M2" value="86.0458952119016" />
+      <entry key="M5" value="144.35904593800112" />
+      <entry key="M10" value="222.26978049984635" />
+      <entry key="M15" value="288.0123320190438" />
+      <entry key="M30" value="415.2613543924374" />
+      <entry key="H1" value="524.1191349162921" />
+      <entry key="H2" value="596.872014742461" />
+      <entry key="H4" value="639.1515218727943" />
+      <entry key="D1" value="677.8520829814144" />
+      <entry key="W1" value="684.8273776808578" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="2.368468103068687" />
+      <entry key="MS500" value="6.606171380199172" />
+      <entry key="S2" value="16.72330343358715" />
+      <entry key="S5" value="27.03097830123595" />
+      <entry key="S10" value="33.25473353456127" />
+      <entry key="S30" value="41.05793972252069" />
+      <entry key="S60" value="56.43754087104384" />
+      <entry key="M2" value="86.04359018081817" />
+      <entry key="M5" value="144.35758936196493" />
+      <entry key="M10" value="222.26872186420462" />
+      <entry key="M15" value="288.0114459855461" />
+      <entry key="M30" value="415.2607386470481" />
+      <entry key="H1" value="524.1187534442917" />
+      <entry key="H2" value="596.8717994370656" />
+      <entry key="H4" value="639.1514070831863" />
+      <entry key="D1" value="677.8520627611574" />
+      <entry key="W1" value="684.8273747642202" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 1
 }</component>
@@ -38,31 +120,40 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.JIssueSystem.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Test_v0_2_0.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Test_v0_2_0_generic.executor&quot;: &quot;Run&quot;,
-    &quot;Maven.jissuesystem [clean,install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.jissuesystem [clean,package].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/tij/Development/JIssueSystem/src/test/java&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;/home/tij/Development/JIssueSystem/src/main/java/dk/tij/Main.java&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;discord-project&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.JIssueSystem.executor": "Run",
+    "Application.Main.executor": "Run",
+    "Application.Test_v0_2_0.executor": "Run",
+    "Application.Test_v0_2_0_generic.executor": "Run",
+    "Maven.jissuesystem [clean,install].executor": "Run",
+    "Maven.jissuesystem [clean,package].executor": "Run",
+    "Maven.jissuesystem [clean,test].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/tij/Development/JIssueSystem/src/test/java",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "/home/tij/Development/JIssueSystem/src/main/java/dk/tij/Main.java",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "discord-project",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/test/java" />
@@ -78,44 +169,44 @@
       <command value="mvn clean package" />
     </option>
   </component>
-  <component name="RunManager" selected="Application.Test_v0_2_0_generic">
-    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="UNNAMED_CLASS_CONFIGURATION" value="true" />
-      <option name="MAIN_CLASS_NAME" value="Main" />
-      <module name="jissuesystem" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
+  <component name="RunManager">
+    <configuration name="jissuesystem [clean,test]" type="MavenRunConfiguration" factoryName="Maven" nameIsGenerated="true">
+      <MavenSettings>
+        <option name="myGeneralSettings" />
+        <option name="myRunnerSettings" />
+        <option name="myRunnerParameters">
+          <MavenRunnerParameters>
+            <option name="cmdOptions" />
+            <option name="profiles">
+              <set />
+            </option>
+            <option name="goals">
+              <list>
+                <option value="clean" />
+                <option value="test" />
+              </list>
+            </option>
+            <option name="multimoduleDir" />
+            <option name="pomFileName" />
+            <option name="profilesMap">
+              <map />
+            </option>
+            <option name="projectsCmdOptionValues">
+              <list />
+            </option>
+            <option name="resolveToWorkspace" value="false" />
+            <option name="workingDirPath" value="$PROJECT_DIR$" />
+          </MavenRunnerParameters>
+        </option>
+      </MavenSettings>
+      <method v="2" />
     </configuration>
-    <configuration name="Test_v0_2_0" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="UNNAMED_CLASS_CONFIGURATION" value="true" />
-      <option name="MAIN_CLASS_NAME" value="Test_v0_2_0" />
-      <module name="jissuesystem" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="Test_v0_2_0_generic" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="UNNAMED_CLASS_CONFIGURATION" value="true" />
-      <option name="MAIN_CLASS_NAME" value="Test_v0_2_0_generic" />
-      <module name="jissuesystem" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <recent_temporary>
-      <list>
-        <item itemvalue="Application.Test_v0_2_0_generic" />
-        <item itemvalue="Application.Test_v0_2_0" />
-        <item itemvalue="Application.Main" />
-      </list>
-    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.30387.90" />
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.30387.90" />
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-IU-263.7307.353" />
       </set>
     </attachedChunks>
   </component>

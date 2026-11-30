@@ -1,10 +1,13 @@
 package tij.jissuesystem;
 
+import tij.jissuesystem.api.IIssueProvider;
 import tij.jissuesystem.api.Issue;
 import tij.jissuesystem.api.Label;
+import tij.jissuesystem.core.IssueProviderFactory;
 import tij.jissuesystem.core.IssueReporter;
 import tij.jissuesystem.core.LabelContract;
 import tij.jissuesystem.provider.IssueProviderType;
+
 import java.net.http.HttpResponse;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -29,8 +32,12 @@ public class JIssueSystem {
      */
     @Deprecated(since = "0.2.0")
     public JIssueSystem(String repoOwner, String repoName, String pat) {
+        this(IssueProviderFactory.create(IssueProviderType.GITHUB, repoOwner, repoName, pat));
+    }
+
+    JIssueSystem(IIssueProvider provider) {
         this.reporter = IssueReporter.builder()
-                .provider(IssueProviderType.GITHUB, repoOwner, repoName, pat)
+                .provider(provider)
                 .contract(LabelContract.DEFAULT_CONTRACT)
                 .build();
         this.reporter.initialise().join();

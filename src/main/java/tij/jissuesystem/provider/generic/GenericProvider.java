@@ -1,6 +1,5 @@
 package tij.jissuesystem.provider.generic;
 
-import dk.tij.jissuesystem.api.*;
 import tij.jissuesystem.api.AbstractTokenProvider;
 import tij.jissuesystem.api.IIssueProvider;
 import tij.jissuesystem.api.ILabelParser;
@@ -59,8 +58,7 @@ import java.util.concurrent.CompletableFuture;
  * @since 0.2.0
  */
 public class GenericProvider extends AbstractTokenProvider implements IIssueProvider {
-    private static final HttpClient CLIENT =  HttpClient.newHttpClient();
-
+    private final HttpClient client;
     private URI labelsEndpoint;
     private URI issueEndpoint;
 
@@ -77,7 +75,12 @@ public class GenericProvider extends AbstractTokenProvider implements IIssueProv
      * @throws IllegalArgumentException if any of the parameters are {@code null} or blank
      */
     protected GenericProvider(String owner, String repo, String token) {
+        this(owner, repo, token, HttpClient.newHttpClient());
+    }
+
+    protected GenericProvider(String owner, String repo, String token, HttpClient client) {
         super(owner, repo, token);
+        this.client = Objects.requireNonNull(client);
         this.labelParser = new GenericLabelParser();
         this.payloadBuilder = new GenericPayloadBuilder();
     }
@@ -122,7 +125,7 @@ public class GenericProvider extends AbstractTokenProvider implements IIssueProv
                 .GET()
                 .build();
 
-        return CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+        return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenApply(r -> labelParser.parseLabels(r.body()));
     }
 
@@ -153,7 +156,7 @@ public class GenericProvider extends AbstractTokenProvider implements IIssueProv
                 .POST(HttpRequest.BodyPublishers.ofString(payload))
                 .build();
 
-        return CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString());
+        return client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
     }
 
     /**
@@ -193,6 +196,7 @@ public class GenericProvider extends AbstractTokenProvider implements IIssueProv
         private URI labelsEndpoint,  issueEndpoint;
         private ILabelParser labelParser;
         private IPayloadBuilder payloadBuilder;
+        private HttpClient client = HttpClient.newHttpClient();
 
         /**
          * Creates a new {@link Builder} instance for constructing a {@link GenericProvider}.
@@ -232,6 +236,17 @@ public class GenericProvider extends AbstractTokenProvider implements IIssueProv
          */
         public Builder token(String token) {
             this.token = token;
+            return this;
+        }
+
+        /**
+         * Sets the HTTP client used for API requests.
+         *
+         * @param client the HTTP client
+         * @return this builder
+         */
+        public Builder httpClient(HttpClient client) {
+            this.client = Objects.requireNonNull(client);
             return this;
         }
 
@@ -297,7 +312,8 @@ public class GenericProvider extends AbstractTokenProvider implements IIssueProv
             Objects.requireNonNull(labelsEndpoint, "labelsEndpoint must be set");
             Objects.requireNonNull(issueEndpoint, "issueEndpoint must be set");
 
-            GenericProvider provider = new GenericProvider(owner, repo, token).configure(labelsEndpoint, issueEndpoint);
+            GenericProvider provider = new GenericProvider(owner, repo, token, client)
+                    .configure(labelsEndpoint, issueEndpoint);
 
             if (labelParser != null)
                 provider.labelParser(labelParser);
