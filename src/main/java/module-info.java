@@ -10,11 +10,14 @@
  */
 module dk.tij.jissuesystem {
     requires java.net.http;
+    requires com.fasterxml.jackson.core;
+    requires com.fasterxml.jackson.databind;
 
     exports tij.jissuesystem;
     exports tij.jissuesystem.api;
     exports tij.jissuesystem.core;
     exports tij.jissuesystem.utils;
     exports tij.jissuesystem.provider;
+    exports tij.jissuesystem.provider.endpoint;
     exports tij.jissuesystem.provider.github;
 }

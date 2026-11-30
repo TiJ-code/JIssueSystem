@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
  * @since 0.2.0
  */
 public class LabelContract {
+    public static final LabelContract EMPTY_CONTRACT = new LabelContract(Set.of());
     /**
      * Default contract including "automated-report" label.
      */

@@ -19,7 +19,7 @@ import java.util.concurrent.CompletableFuture;
  * @author tij
  * @since 0.1.0
  */
-@Deprecated(since = "0.2.0")
+@Deprecated(since = "0.2.0", forRemoval = true)
 public class JIssueSystem {
     private final IssueReporter reporter;
 

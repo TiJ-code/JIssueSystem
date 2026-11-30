@@ -1,7 +1,9 @@
 package tij.jissuesystem.provider;
 
 import tij.jissuesystem.api.IIssueProvider;
+import tij.jissuesystem.api.IPayloadBuilder;
 import tij.jissuesystem.core.IssueProviderFactory;
+import tij.jissuesystem.provider.endpoint.EndpointProvider;
 import tij.jissuesystem.provider.github.GitHubProvider;
 
 /**
@@ -37,6 +39,27 @@ public enum IssueProviderType {
 
     IssueProviderType(ProviderCreator creator) {
         this.creator = creator;
+    }
+
+    /**
+     * Simple no-auth endpoint issue provider builder function.
+     *
+     * @param url URL of the endpoint
+     * @return {@link EndpointProvider} instance
+     */
+    public static EndpointProvider createEndpointProvider(String url) {
+        return createEndpointProvider(url, null);
+    }
+
+    /**
+     * Simple no-auth endpoint issue provider builder function.
+     *
+     * @param url URL of the endpoint
+     * @param customBuilder Custom payload builder
+     * @return {@link EndpointProvider} instance
+     */
+    public static EndpointProvider createEndpointProvider(String url, IPayloadBuilder customBuilder) {
+        return new EndpointProvider(url, customBuilder);
     }
 
     /**
