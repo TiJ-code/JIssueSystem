@@ -11,13 +11,14 @@ import tij.jissuesystem.api.IIssueProvider;
 import tij.jissuesystem.api.Issue;
 import tij.jissuesystem.api.Label;
 import tij.jissuesystem.core.LabelContract;
+import tij.jissuesystem.provider.IssueProviderType;
 import tij.jissuesystem.provider.endpoint.EndpointProvider;
 
 import java.net.http.HttpResponse;
 import java.util.Map;
 import java.util.Set;
 
-IIssueProvider provider = new EndpointProvider("https://example.com/issues");
+IIssueProvider provider = IssueProviderType.createEndpointProvider("https://example.com/issues");
 Set<Label> labels = provider.fetchLabels().join();
 
 Issue issue = new Issue.Builder()
