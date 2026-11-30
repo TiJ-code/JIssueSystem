@@ -8,7 +8,7 @@
  *     <li>{@code java.net.http} - for HTTP communication with issue providers</li>
  * </ul>
  */
-module dk.tij.jissuesystem {
+module tij.jissuesystem {
     requires java.net.http;
     requires com.fasterxml.jackson.core;
     requires com.fasterxml.jackson.databind;
