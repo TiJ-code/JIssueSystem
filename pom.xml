@@ -101,7 +101,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.4.0</version>
+                <version>3.12.0</version>
                 <executions>
                     <execution>
                         <id>attach-javadocs</id>
@@ -110,6 +110,7 @@
                             <goal>jar</goal>
                         </goals>
                         <configuration>
+                            <legacyMode>true</legacyMode>
                             <sourcepath>${project.basedir}/src/main</sourcepath>
                             <doctitle>JIssueSystem API</doctitle>
                             <additionalJOption>-Xdoclint:none</additionalJOption>
