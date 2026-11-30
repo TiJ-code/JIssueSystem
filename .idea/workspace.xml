@@ -7,13 +7,7 @@
     <list default="true" id="b5b1fc9a-cbdf-4ae7-91f6-279f177b5f4e" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.github/workflows/release.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/release.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/tij/jissuesystem/JIssueSystem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/tij/jissuesystem/JIssueSystem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/tij/jissuesystem/provider/generic/GenericProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/tij/jissuesystem/provider/generic/GenericProvider.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/tij/jissuesystem/provider/github/GitHubProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/tij/jissuesystem/provider/github/GitHubProvider.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/GenericProviderTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/GenericProviderTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/GitHubProviderTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/GitHubProviderTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/JIssueSystemTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/JIssueSystemTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/TestUtils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/tij/jissuesystem/GitHubProviderTest.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,23 +49,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.502440563511485" />
-      <entry key="MS500" value="6.681057034533536" />
-      <entry key="S2" value="16.762785048777474" />
-      <entry key="S5" value="27.05316597226159" />
-      <entry key="S10" value="33.26764041528045" />
-      <entry key="S30" value="41.06297294188316" />
-      <entry key="S60" value="56.44076603422386" />
-      <entry key="M2" value="86.0458952119016" />
-      <entry key="M5" value="144.35904593800112" />
-      <entry key="M10" value="222.26978049984635" />
-      <entry key="M15" value="288.0123320190438" />
-      <entry key="M30" value="415.2613543924374" />
-      <entry key="H1" value="524.1191349162921" />
-      <entry key="H2" value="596.872014742461" />
-      <entry key="H4" value="639.1515218727943" />
-      <entry key="D1" value="677.8520829814144" />
-      <entry key="W1" value="684.8273776808578" />
+      <entry key="MS100" value="2.3286837182883557" />
+      <entry key="MS500" value="6.00398026161747" />
+      <entry key="S2" value="16.446466263051562" />
+      <entry key="S5" value="36.473224161585215" />
+      <entry key="S10" value="58.53556924825274" />
+      <entry key="S30" value="87.61602031071816" />
+      <entry key="S60" value="101.82496077619214" />
+      <entry key="M2" value="132.92075607527823" />
+      <entry key="M5" value="255.57964173366796" />
+      <entry key="M10" value="410.5315067300985" />
+      <entry key="M15" value="521.4821317055552" />
+      <entry key="M30" value="727.3526419122815" />
+      <entry key="H1" value="908.43593640619" />
+      <entry key="H2" value="1034.2065005073584" />
+      <entry key="H4" value="1109.212267492539" />
+      <entry key="D1" value="1179.1267187704361" />
+      <entry key="W1" value="1191.8561918129099" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -93,23 +87,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.368468103068687" />
-      <entry key="MS500" value="6.606171380199172" />
-      <entry key="S2" value="16.72330343358715" />
-      <entry key="S5" value="27.03097830123595" />
-      <entry key="S10" value="33.25473353456127" />
-      <entry key="S30" value="41.05793972252069" />
-      <entry key="S60" value="56.43754087104384" />
-      <entry key="M2" value="86.04359018081817" />
-      <entry key="M5" value="144.35758936196493" />
-      <entry key="M10" value="222.26872186420462" />
-      <entry key="M15" value="288.0114459855461" />
-      <entry key="M30" value="415.2607386470481" />
-      <entry key="H1" value="524.1187534442917" />
-      <entry key="H2" value="596.8717994370656" />
-      <entry key="H4" value="639.1514070831863" />
-      <entry key="D1" value="677.8520627611574" />
-      <entry key="W1" value="684.8273747642202" />
+      <entry key="MS100" value="2.2860291357464577" />
+      <entry key="MS500" value="5.98287228345613" />
+      <entry key="S2" value="16.431379866885788" />
+      <entry key="S5" value="36.45933423554957" />
+      <entry key="S10" value="58.524380235683694" />
+      <entry key="S30" value="87.61037646026399" />
+      <entry key="S60" value="101.82146714882738" />
+      <entry key="M2" value="132.91819491999817" />
+      <entry key="M5" value="255.57746561291845" />
+      <entry key="M10" value="410.5297154853401" />
+      <entry key="M15" value="521.4806101850899" />
+      <entry key="M30" value="727.3515848713785" />
+      <entry key="H1" value="908.4352800100469" />
+      <entry key="H2" value="1034.2061282948089" />
+      <entry key="H4" value="1109.2120683158907" />
+      <entry key="D1" value="1179.1266835486695" />
+      <entry key="W1" value="1191.8561867286064" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -161,6 +155,9 @@
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="tij.jissuesystem" />
     </key>
   </component>
   <component name="RunAnythingCache">

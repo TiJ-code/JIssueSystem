@@ -1,0 +1,92 @@
+name: Bump Development Version
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump_type:
+        description: Version increment to apply
+        required: true
+        default: patch
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+concurrency:
+  group: versioning
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    name: Bump development version
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Download VersioningTool
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="v2.1.3"
+          url="https://github.com/TiJ-code/ChangelogTool/releases/download/versioning-tool/$VERSION/VersioningTool"
+          curl --fail --location --silent --show-error --retry 3 \
+            "$url" \
+            --output "$RUNNER_TEMP/VersioningTool"
+          printf '%s  %s\n' \
+            'aa1a3ad8908eb36997a12517cbff00cacb7cfa73091991ef1ef52d87fbc85cd8' \
+            "$RUNNER_TEMP/VersioningTool" \
+            | sha256sum --check
+          install -m 755 "$RUNNER_TEMP/VersioningTool" ./versioning-tool
+
+      - name: Apply version bump
+        id: bump
+        env:
+          BUMP_TYPE: ${{ inputs.bump_type }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" != "branch" ]]; then
+            echo "Version bumps must be dispatched from a branch." >&2
+            exit 1
+          fi
+
+          case "$BUMP_TYPE" in
+            major|minor|patch) ;;
+            *)
+              echo "Unsupported version bump: $BUMP_TYPE" >&2
+              exit 1
+              ;;
+          esac
+
+          ./versioning-tool versioning_config.xml --bump "$BUMP_TYPE"
+          version="$(./versioning-tool versioning_config.xml --format file)"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-SNAPSHOT$ ]]; then
+            echo "Expected a snapshot version after bump, got: $version" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push version bump
+        env:
+          BUMP_TYPE: ${{ inputs.bump_type }}
+          VERSION: ${{ steps.bump.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- pom.xml
+          if git diff --cached --quiet; then
+            echo "VersioningTool did not change pom.xml." >&2
+            exit 1
+          fi
+          git commit -m "chore: prepare $VERSION development version ($BUMP_TYPE)"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

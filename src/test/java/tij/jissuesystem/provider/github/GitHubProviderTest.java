@@ -1,4 +1,4 @@
-package tij.jissuesystem;
+package tij.jissuesystem.provider.github;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -6,7 +6,6 @@ import tij.jissuesystem.api.Issue;
 import tij.jissuesystem.api.Label;
 import tij.jissuesystem.core.IssueReporter;
 import tij.jissuesystem.core.LabelContract;
-import tij.jissuesystem.provider.github.GitHubProvider;
 import tij.jissuesystem.testing.MockHttpClient;
 
 import java.net.URI;

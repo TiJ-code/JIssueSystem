@@ -1,23 +1,25 @@
 name: Release & Deploy
+
 on:
-  push:
-    tags:
-      - "lib-v*"
+  workflow_dispatch:
 
 permissions:
   contents: write
-  packages: write
+
+concurrency:
+  group: versioning
+  cancel-in-progress: false
 
 jobs:
-  build:
-    name: Build
+  release:
+    name: Release
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out source
+        uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
-          fetch-tags: true
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -30,33 +32,89 @@ jobs:
           gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
           gpg-passphrase: MAVEN_GPG_PASSPHRASE
 
-      - name: Extract tag info
-        id: tags
+      - name: Download VersioningTool
+        shell: bash
         run: |
-          CURRENT_TAG=${GITHUB_REF_NAME}
-          CURRENT_VER=$(echo "$CURRENT_TAG" | sed 's/lib-v//')
-          [ -z "$CURRENT_VER" ] && CURRENT_VER="unknown"
-      
-          echo "CURRENT_VERSION=$CURRENT_VER" >> $GITHUB_OUTPUT
-          echo "name=JIssueSystem Library v$CURRENT_VER" >> $GITHUB_OUTPUT
+          set -euo pipefail
+          VERSION="v2.1.3"
+          url="https://github.com/TiJ-code/ChangelogTool/releases/download/versioning-tool/$VERSION/VersioningTool"
+          curl --fail --location --silent --show-error --retry 3 \
+            "$url" \
+            --output "$RUNNER_TEMP/VersioningTool"
+          printf '%s  %s\n' \
+            'aa1a3ad8908eb36997a12517cbff00cacb7cfa73091991ef1ef52d87fbc85cd8' \
+            "$RUNNER_TEMP/VersioningTool" \
+            | sha256sum --check
+          install -m 755 "$RUNNER_TEMP/VersioningTool" ./versioning-tool
 
-      - name: Set Maven version
-        env:
-          RELEASE_VERSION: ${{ steps.tags.outputs.CURRENT_VERSION }}
+      - name: Prepare release version
+        id: release
+        shell: bash
         run: |
-          mvn -B versions:set -DnewVersion="$RELEASE_VERSION" -DgenerateBackupPoms=false
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" != "branch" ]]; then
+            echo "Releases must be dispatched from a branch." >&2
+            exit 1
+          fi
+
+          current_version="$(mvn -q -DforceStdout help:evaluate -Dexpression=project.version)"
+          if [[ ! "$current_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-SNAPSHOT$ ]]; then
+            echo "Expected a x.y.z-SNAPSHOT version, got: $current_version" >&2
+            exit 1
+          fi
+
+          ./versioning-tool versioning_config.xml --release
+          release_version="$(./versioning-tool versioning_config.xml --string numeric-version)"
+          expected_version="${current_version%-SNAPSHOT}"
+          if [[ "$release_version" != "$expected_version" ]]; then
+            echo "VersioningTool returned $release_version; expected $expected_version." >&2
+            exit 1
+          fi
+
+          pom_version="$(mvn -q -DforceStdout help:evaluate -Dexpression=project.version)"
+          if [[ "$pom_version" != "$release_version" ]]; then
+            echo "pom.xml contains $pom_version after release; expected $release_version." >&2
+            exit 1
+          fi
+
+          release_tag="lib-v$release_version"
+          if [[ -n "$(git ls-remote --tags origin "refs/tags/$release_tag")" ]]; then
+            echo "Release tag $release_tag already exists." >&2
+            exit 1
+          fi
+
+          echo "version=$release_version" >> "$GITHUB_OUTPUT"
+          echo "tag=$release_tag" >> "$GITHUB_OUTPUT"
+          echo "name=JIssueSystem Library v$release_version" >> "$GITHUB_OUTPUT"
 
       - name: Deploy
-        run: |
-          mvn -B clean deploy -Pcentral-release
+        run: mvn -B clean deploy -Pcentral-release
         env:
           MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
           MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
 
+      - name: Commit release version and push tag
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- pom.xml
+          if git diff --cached --quiet; then
+            echo "VersioningTool did not change pom.xml." >&2
+            exit 1
+          fi
+          git commit -m "Release JIssueSystem $RELEASE_VERSION"
+          git tag --annotate "$RELEASE_TAG" --message "JIssueSystem $RELEASE_VERSION"
+          git push --atomic origin "HEAD:${GITHUB_REF_NAME}" "refs/tags/$RELEASE_TAG"
+
       - name: Package Artifact
         env:
-          RELEASE_VERSION: ${{ steps.tags.outputs.CURRENT_VERSION }}
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
         run: |
           mkdir -p dist
           cp "target/jissuesystem-${RELEASE_VERSION}.jar" dist/
@@ -64,11 +122,11 @@ jobs:
       - name: Create Release & Upload Artifacts
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
+          tag_name: ${{ steps.release.outputs.tag }}
           files: dist/*
           append_body: true
           make_latest: true
-          name: ${{ steps.tags.outputs.name }}
+          name: ${{ steps.release.outputs.name }}
           generate_release_notes: true
           draft: false
         env:

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config version="1">
+    <phases initialId="default">
+        <phase id="default">
+            <name>Default</name>
+            <next/>
+            <formats>
+                <format type="display">
+                    <text>{#numeric-version}[-{!#snapshot}]</text>
+                </format>
+                <format type="file">
+                    <text>{#numeric-version}[-{!#snapshot}]</text>
+                </format>
+            </formats>
+        </phase>
+    </phases>
+    <rules>
+        <rule name="default" root="pom.xml">
+            <filename regex="^pom\.xml$"/>
+            <version xpath="/pom:project/pom:version"
+                     xpath.prefix="pom"
+                     xpath.uri="http://maven.apache.org/POM/4.0.0"/>
+        </rule>
+    </rules>
+</config>
