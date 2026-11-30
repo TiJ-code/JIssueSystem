@@ -11,10 +11,10 @@
 module dk.tij.jissuesystem {
     requires java.net.http;
 
-    exports dk.tij.jissuesystem;
-    exports dk.tij.jissuesystem.api;
-    exports dk.tij.jissuesystem.core;
-    exports dk.tij.jissuesystem.utils;
-    exports dk.tij.jissuesystem.provider;
-    exports dk.tij.jissuesystem.provider.github;
+    exports tij.jissuesystem;
+    exports tij.jissuesystem.api;
+    exports tij.jissuesystem.core;
+    exports tij.jissuesystem.utils;
+    exports tij.jissuesystem.provider;
+    exports tij.jissuesystem.provider.github;
 }

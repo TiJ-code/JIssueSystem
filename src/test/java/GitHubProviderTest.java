@@ -1,9 +1,9 @@
-import dk.tij.jissuesystem.api.Issue;
-import dk.tij.jissuesystem.api.Label;
-import dk.tij.jissuesystem.core.IssueReporter;
-import dk.tij.jissuesystem.core.LabelContract;
-import dk.tij.jissuesystem.provider.IssueProviderType;
-import dk.tij.jissuesystem.provider.github.GitHubPayloadBuilder;
+import tij.jissuesystem.api.Issue;
+import tij.jissuesystem.api.Label;
+import tij.jissuesystem.core.IssueReporter;
+import tij.jissuesystem.core.LabelContract;
+import tij.jissuesystem.provider.IssueProviderType;
+import tij.jissuesystem.provider.github.GitHubPayloadBuilder;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 

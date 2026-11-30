@@ -1,5 +1,5 @@
-import dk.tij.jissuesystem.JIssueSystem;
-import dk.tij.jissuesystem.provider.github.GitHubPayloadBuilder;
+import tij.jissuesystem.JIssueSystem;
+import tij.jissuesystem.provider.github.GitHubPayloadBuilder;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

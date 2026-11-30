@@ -1,9 +1,9 @@
-import dk.tij.jissuesystem.api.Issue;
-import dk.tij.jissuesystem.api.Label;
-import dk.tij.jissuesystem.core.IssueReporter;
-import dk.tij.jissuesystem.core.LabelContract;
-import dk.tij.jissuesystem.provider.generic.GenericProvider;
-import dk.tij.jissuesystem.utils.NetUtils;
+import tij.jissuesystem.api.Issue;
+import tij.jissuesystem.api.Label;
+import tij.jissuesystem.core.IssueReporter;
+import tij.jissuesystem.core.LabelContract;
+import tij.jissuesystem.provider.generic.GenericProvider;
+import tij.jissuesystem.utils.NetUtils;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
